@@ -1,0 +1,698 @@
+/* The Obsidian Grimoire - Mystical CSS Design System */
+
+:root {
+  --bg-obsidian: #050409;
+  --bg-void: #0b0816;
+  --bg-gothic: #181030;
+  --bg-parchment: #0f0b1d;
+  --color-gold: #d4af37;
+  --color-gold-light: #f3e5ab;
+  --color-violet: #a855f7;
+  --color-teal: #14b8a6;
+  --color-text-primary: #eae6df;
+  --color-text-secondary: #9ca3af;
+  --glow-gold: 0 0 15px rgba(212, 175, 55, 0.4);
+  --glow-violet: 0 0 20px rgba(168, 85, 247, 0.35);
+  --glow-teal: 0 0 15px rgba(20, 184, 166, 0.4);
+  --font-header: 'Cinzel Decorative', serif;
+  --font-body: 'Lora', serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-obsidian);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-gothic);
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+  box-shadow: var(--glow-gold);
+}
+
+/* Starry Sky Animation */
+.mystical-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  background: radial-gradient(circle at center, var(--bg-void) 0%, var(--bg-obsidian) 100%);
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, rgba(212, 175, 55, 0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 130px 80px, rgba(168, 85, 247, 0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0));
+  background-size: 200px 200px;
+  opacity: 0.35;
+  animation: rotateStars 300s linear infinite;
+}
+
+.nebula {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  background: radial-gradient(circle at 30% 40%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 70% 60%, rgba(20, 184, 166, 0.06) 0%, transparent 40%);
+  filter: blur(80px);
+  z-index: -1;
+  animation: floatNebula 60s ease-in-out infinite alternate;
+}
+
+@keyframes rotateStars {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatNebula {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.1) translate(5%, 5%); }
+}
+
+/* Glassmorphism panels */
+.grimoire-card {
+  background: rgba(15, 11, 29, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), var(--glow-violet);
+  padding: 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.grimoire-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(168, 85, 247, 0.25);
+}
+
+/* Typography elements */
+.mystical-header {
+  font-family: var(--font-header);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-gold);
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  text-align: center;
+}
+
+.glow-text-gold {
+  color: var(--color-gold);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.glow-text-violet {
+  color: var(--color-violet);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+/* Buttons and Controls */
+.mystical-btn {
+  background: linear-gradient(135deg, var(--bg-gothic) 0%, #29184a 100%);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-gold);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mystical-btn:hover:not(:disabled) {
+  background: var(--color-gold);
+  color: var(--bg-obsidian);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-2px);
+}
+
+.mystical-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mystical-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: var(--color-text-secondary);
+}
+
+.mystical-btn-secondary {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mystical-btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 55, 0.05);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Inputs and Forms */
+.mystical-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.mystical-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.mystical-input {
+  width: 100%;
+  background: rgba(8, 5, 18, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.mystical-input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25), inset 0 0 5px rgba(212, 175, 55, 0.1);
+}
+
+.mystical-input::placeholder {
+  color: rgba(234, 230, 223, 0.35);
+  font-style: italic;
+}
+
+/* Floating Candle Flame & Oracle Ball Animations */
+.crystal-ball-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 2rem auto;
+}
+
+.crystal-ball {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35) 0%, rgba(168, 85, 247, 0.25) 40%, rgba(20, 184, 166, 0.1) 70%, rgba(11, 8, 22, 0.8) 100%);
+  box-shadow: 
+    0 0 30px rgba(168, 85, 247, 0.5), 
+    inset 0 0 40px rgba(168, 85, 247, 0.4), 
+    inset -10px -10px 40px rgba(20, 184, 166, 0.3),
+    0 0 60px rgba(20, 184, 166, 0.2);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.crystal-ball::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 25%;
+  height: 15%;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  filter: blur(1px);
+}
+
+.crystal-ball.thinking {
+  animation: crystalGlow 2s infinite alternate;
+}
+
+.crystal-ball.thinking .mist-particle {
+  animation: swirlMist 4s linear infinite;
+}
+
+@keyframes crystalGlow {
+  0% {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5), inset 0 0 30px rgba(168, 85, 247, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 55px rgba(20, 184, 166, 0.8), inset 0 0 45px rgba(20, 184, 166, 0.6);
+  }
+}
+
+.crystal-stand {
+  width: 120px;
+  height: 25px;
+  background: linear-gradient(to right, #1a153b, #0c081d, #1a153b);
+  border: 1px solid var(--color-gold);
+  border-radius: 6px / 12px;
+  margin: -15px auto 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+/* Swirling Mist inside Crystal Ball */
+.mist-layer {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+  animation: swirl 10s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes swirl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Tarot Cards Hover Flip CSS */
+.tarot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.tarot-card-scene {
+  perspective: 1000px;
+  height: 420px;
+}
+
+.tarot-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.tarot-card-scene:hover .tarot-card-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-front, .tarot-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--color-gold);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Front is the backing of the card (secret cover) */
+.tarot-card-front {
+  background: linear-gradient(135deg, var(--bg-gothic) 0%, var(--bg-obsidian) 100%);
+  background-image: 
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%),
+    repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.03) 0px, rgba(212, 175, 55, 0.03) 2px, transparent 2px, transparent 10px);
+  justify-content: center;
+  align-items: center;
+}
+
+.tarot-card-back {
+  background: var(--bg-parchment);
+  transform: rotateY(180deg);
+  justify-content: space-between;
+}
+
+.tarot-card-symbol-seal {
+  width: 100px;
+  height: 100px;
+  border: 1px dashed var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-gold);
+  font-size: 2rem;
+  text-shadow: var(--glow-gold);
+  animation: pulseSeal 4s infinite ease-in-out;
+}
+
+@keyframes pulseSeal {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; box-shadow: inset 0 0 15px rgba(212,175,55,0.2); }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* Sliders custom styling */
+.custom-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 3px;
+  outline: none;
+  margin: 1rem 0;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 2px solid var(--bg-obsidian);
+  cursor: pointer;
+  box-shadow: var(--glow-gold);
+  transition: all 0.15s ease;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 15px var(--color-gold);
+}
+
+/* Tabs & Custom Scroll Layouts */
+.navigation-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+  background: rgba(5, 4, 9, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-header);
+  font-size: 1.3rem;
+  color: var(--color-gold);
+  text-shadow: var(--glow-gold);
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-link-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link-btn:hover, .nav-link-btn.active {
+  color: var(--color-gold);
+  text-shadow: 0 0 5px rgba(212, 175, 55, 0.4);
+}
+
+.nav-link-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: var(--color-gold);
+  box-shadow: var(--glow-gold);
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(24, 16, 48, 0.5);
+}
+
+/* Grimoire layout */
+.grimoire-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  height: calc(100vh - 120px);
+}
+
+@media (max-width: 1024px) {
+  .grimoire-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.grimoire-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.grimoire-main {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Dream Archive Item */
+.dream-scroll-item {
+  background: rgba(24, 16, 48, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.dream-scroll-item:hover, .dream-scroll-item.active {
+  border-color: var(--color-gold);
+  background: rgba(41, 24, 74, 0.6);
+  box-shadow: var(--glow-violet), inset 0 0 10px rgba(168, 85, 247, 0.1);
+  transform: translateX(4px);
+}
+
+.dream-scroll-item-tag {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.tag-lucid { border: 1px solid var(--color-teal); color: var(--color-teal); background: rgba(20, 184, 166, 0.05); }
+.tag-nightmare { border: 1px solid #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+.tag-prophecy { border: 1px solid var(--color-gold); color: var(--color-gold); background: rgba(212, 175, 55, 0.05); }
+.tag-astral { border: 1px solid var(--color-violet); color: var(--color-violet); background: rgba(168, 85, 247, 0.05); }
+.tag-mundane { border: 1px solid var(--color-text-secondary); color: var(--color-text-secondary); background: rgba(156, 163, 175, 0.05); }
+
+/* Chat Sanctuary */
+.chat-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-history {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-right: 0.5rem;
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+.chat-bubble.oracle {
+  align-self: flex-start;
+  background: rgba(24, 16, 48, 0.7);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
+  border-bottom-left-radius: 2px;
+  font-style: italic;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-bottom-right-radius: 2px;
+}
+
+/* Modal and Overlays */
+.mystical-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 4, 9, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1.5rem;
+}
+
+.mystical-modal {
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 2px solid var(--color-gold);
+  border-radius: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.8), var(--glow-gold);
+}
+
+.gothic-scroll-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.gothic-scroll-title::before, .gothic-scroll-title::after {
+  content: '✦';
+  color: var(--color-gold);
+  text-shadow: var(--glow-gold);
+}
+
+/* Responsive adjustments for Mobile Views */
+@media (max-width: 768px) {
+  .navigation-bar {
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    position: static;
+  }
+
+  .logo-container {
+    justify-content: center;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    padding: 0;
+  }
+
+  .nav-link-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    letter-spacing: 1px;
+  }
+
+  .auth-status-container {
+    flex-direction: row !important;
+    justify-content: center !important;
+    width: 100%;
+    gap: 0.75rem !important;
+  }
+}
